@@ -1,7 +1,7 @@
 package com.example.nuordersingsystem;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.Toast;
 
@@ -13,8 +13,9 @@ import com.google.android.material.textfield.TextInputLayout;
 
 public class MainActivity extends AppCompatActivity {
     TextInputLayout tilUsername, tilPassword;
-    TextInputEditText etUsername, etPassword;
+    TextInputEditText edtUsername, edtPassword;
     Button btnLogin;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -23,29 +24,30 @@ public class MainActivity extends AppCompatActivity {
 
         tilUsername = findViewById(R.id.tilUsername);
         tilPassword = findViewById(R.id.tilPassword);
-        etUsername = findViewById(R.id.etUsername);
-        etPassword = findViewById(R.id.etPassword);
+        edtUsername = findViewById(R.id.edtUsername);
+        edtPassword = findViewById(R.id.edtPassword);
         btnLogin = findViewById(R.id.btnLogin);
 
-        btnLogin.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                String username = etUsername.getText().toString().trim();
-                String password = etPassword.getText().toString().trim();
+        btnLogin.setOnClickListener(view -> {
+            String username = edtUsername.getText() != null
+                    ? edtUsername.getText().toString().trim() : "";
+            String password = edtPassword.getText() != null
+                    ? edtPassword.getText().toString().trim() : "";
 
-                tilUsername.setError(null);
-                tilPassword.setError(null);
+            tilUsername.setError(null);
+            tilPassword.setError(null);
 
-                if (username.isEmpty()) {
-                    tilUsername.setError("Please enter your username to proceed");
-                }
-                if (password.isEmpty()) {
-                    tilPassword.setError("Please enter your password to proceed");
-                }
-
-                if (!username.isEmpty() && !password.isEmpty()) {
-                    Toast.makeText(MainActivity.this, "Login Success!", Toast.LENGTH_SHORT).show();
-                }
+            if (username.isEmpty()) {
+                tilUsername.setError("Enter username");
+            } else if (password.isEmpty()) {
+                tilPassword.setError("Enter password");
+            } else if (username.equals("Daphne") && password.equals("676767")) {
+                Toast.makeText(MainActivity.this, "Login successful", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(MainActivity.this, DashboardActivity.class);
+                intent.putExtra("username", username);
+                startActivity(intent);
+            } else {
+                Toast.makeText(MainActivity.this, "Invalid username or password", Toast.LENGTH_SHORT).show();
             }
         });
     }
