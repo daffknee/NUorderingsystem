@@ -7,10 +7,7 @@ import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
 import java.util.Locale;
@@ -37,23 +34,26 @@ public class ShareOrder extends AppCompatActivity {
         final String username = (receivedUsername == null || receivedUsername.trim().isEmpty())
                 ? "Guest"
                 : receivedUsername;
+
         ArrayList<String> receivedItems = getIntent().getStringArrayListExtra("selectedItems");
         final ArrayList<String> selectedItems = (receivedItems != null) ? receivedItems : new ArrayList<>();
+
         txtCustomerName.setText("Customer: " + username);
 
-        // Display items and compute total from each item's "₱" price tag
         ArrayList<String> formattedDisplayItems = new ArrayList<>();
         totalAmount = 0.0;
 
         for (String item : selectedItems) {
             formattedDisplayItems.add("• " + item);
-            totalAmount += extractPrice(item);
+
+            String[] parts = item.split("₱");
+            totalAmount += Double.parseDouble(parts[1]);
         }
 
         txtOrderItems.setText(TextUtils.join("\n", formattedDisplayItems));
         txtTotal.setText(String.format(Locale.getDefault(), "Total: ₱%.2f", totalAmount));
 
-        btnShare.setOnClickListener(v -> {
+        btnShare.setOnClickListener(view -> {
             String orderMessage = "NU Ordering System - Order Summary\n"
                     + "Customer: " + username + "\n\n"
                     + "Order:\n" + TextUtils.join("\n", formattedDisplayItems) + "\n\n"
@@ -65,19 +65,6 @@ public class ShareOrder extends AppCompatActivity {
             startActivity(Intent.createChooser(shareIntent, "Share Order"));
         });
 
-        btnBack.setOnClickListener(v -> finish());
-    }
-
-    private double extractPrice(String itemText) {
-        int pesoIndex = itemText.indexOf("₱");
-        if (pesoIndex != -1 && pesoIndex + 1 < itemText.length()) {
-            try {
-                String priceStr = itemText.substring(pesoIndex + 1).trim();
-                return Double.parseDouble(priceStr);
-            } catch (NumberFormatException ignored) {
-                return 0.0;
-            }
-        }
-        return 0.0;
+        btnBack.setOnClickListener(view -> finish());
     }
 }

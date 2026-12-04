@@ -8,18 +8,14 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
 
 public class DashboardActivity extends AppCompatActivity {
     TextView txtWelcome;
-    CheckBox cbEspresso, cbCappucinno, cbIcedCafeLatte, cbIcedCarMach,
-            cbMatchaLatte, cbHojicha, cbIcedMatchaLatte, cbIcedHojichaLatte;
-    Button btnClear, btnView;
+    CheckBox cbEspresso, cbCappuccino, cbIcedCafeLatte, cbIcedCarMach, cbMatchaLatte, cbHojicha, cbIcedMatchaLatte, cbIcedHojichaLatte;
+    Button btnClear, btnView, btnLogout;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,7 +25,7 @@ public class DashboardActivity extends AppCompatActivity {
 
         txtWelcome = findViewById(R.id.txtWelcome);
         cbEspresso = findViewById(R.id.cbEspresso);
-        cbCappucinno = findViewById(R.id.cbCappucinno);
+        cbCappuccino = findViewById(R.id.cbCappuccino);
         cbIcedCafeLatte = findViewById(R.id.cbIcedCafeLatte);
         cbIcedCarMach = findViewById(R.id.cbIcedCarMach);
         cbMatchaLatte = findViewById(R.id.cbMatchaLatte);
@@ -38,6 +34,7 @@ public class DashboardActivity extends AppCompatActivity {
         cbIcedHojichaLatte = findViewById(R.id.cbIcedHojichaLatte);
         btnClear = findViewById(R.id.btnClear);
         btnView = findViewById(R.id.btnView);
+        btnLogout = findViewById(R.id.btnLogout);
 
         String receivedUsername = getIntent().getStringExtra("username");
         final String username = (receivedUsername == null || receivedUsername.trim().isEmpty())
@@ -46,19 +43,28 @@ public class DashboardActivity extends AppCompatActivity {
 
         txtWelcome.setText("Welcome, " + username + "!");
 
-        btnClear.setOnClickListener(v -> clearSelections());
+        btnClear.setOnClickListener(view -> clearSelections());
 
-        btnView.setOnClickListener(v -> {
+        btnView.setOnClickListener(view -> {
             ArrayList<String> selectedItems = getSelectedItems();
 
             if (selectedItems.isEmpty()) {
                 Toast.makeText(DashboardActivity.this, "Please select at least one item!", Toast.LENGTH_SHORT).show();
                 return;
             }
+
             Intent intent = new Intent(DashboardActivity.this, ShareOrder.class);
             intent.putExtra("username", username);
             intent.putStringArrayListExtra("selectedItems", selectedItems);
             startActivity(intent);
+        });
+
+        btnLogout.setOnClickListener(view -> {
+            Toast.makeText(DashboardActivity.this, "Logged out successfully", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(DashboardActivity.this, MainActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
         });
     }
 
@@ -66,7 +72,7 @@ public class DashboardActivity extends AppCompatActivity {
         ArrayList<String> selectedItems = new ArrayList<>();
 
         if (cbEspresso.isChecked()) selectedItems.add("Espresso - ₱80");
-        if (cbCappucinno.isChecked()) selectedItems.add("Cappucinno - ₱120");
+        if (cbCappuccino.isChecked()) selectedItems.add("Cappuccino - ₱120");
         if (cbIcedCafeLatte.isChecked()) selectedItems.add("Iced Cafe Latte - ₱135");
         if (cbIcedCarMach.isChecked()) selectedItems.add("Iced Caramel Macchiato - ₱135");
         if (cbMatchaLatte.isChecked()) selectedItems.add("Matcha Latte - ₱170");
@@ -79,7 +85,7 @@ public class DashboardActivity extends AppCompatActivity {
 
     private void clearSelections() {
         cbEspresso.setChecked(false);
-        cbCappucinno.setChecked(false);
+        cbCappuccino.setChecked(false);
         cbIcedCafeLatte.setChecked(false);
         cbIcedCarMach.setChecked(false);
         cbMatchaLatte.setChecked(false);

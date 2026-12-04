@@ -58,12 +58,12 @@
             android:textSize="18sp" />
 
         <CheckBox
-            android:id="@+id/cbCappucinno"
+            android:id="@+id/cbCappuccino"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingTop="8dp"
             android:paddingBottom="8dp"
-            android:text="Cappucinno - ₱120"
+            android:text="Cappuccino - ₱120"
             android:textColor="#222222"
             android:textSize="18sp" />
 
@@ -138,6 +138,16 @@
             android:backgroundTint="#FFD515"
             android:text="VIEW ORDER"
             android:textColor="#323e8f"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnLogout"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
+            android:backgroundTint="#51FF2424"
+            android:text="Logout"
+            android:textColor="#FFFFFF"
             android:textSize="18sp"
             android:textStyle="bold" />
     </LinearLayout>
