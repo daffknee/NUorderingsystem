@@ -2,10 +2,8 @@ package com.example.nuordersingsystem;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.widget.Button;
 import android.widget.CheckBox;
-import android.widget.CompoundButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -16,17 +14,12 @@ import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import java.util.ArrayList;
-import java.util.List;
-import java.util.Locale;
 
 public class DashboardActivity extends AppCompatActivity {
-    TextView txtWelcome, txtTotal;
-    CheckBox cbBurger, cbFries, cbIcedTea;
-    Button btnShare;
-
-    private static final double PRICE_BURGER = 65.00;
-    private static final double PRICE_FRIES = 45.00;
-    private static final double PRICE_ICED_TEA = 35.00;
+    TextView txtWelcome;
+    CheckBox cbEspresso, cbCappucinno, cbIcedCafeLatte, cbIcedCarMach,
+            cbMatchaLatte, cbHojicha, cbIcedMatchaLatte, cbIcedHojichaLatte;
+    Button btnClear, btnView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,18 +27,17 @@ public class DashboardActivity extends AppCompatActivity {
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_dashboard);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
-
         txtWelcome = findViewById(R.id.txtWelcome);
-        txtTotal = findViewById(R.id.txtTotal);
-        cbBurger = findViewById(R.id.cbBurger);
-        cbFries = findViewById(R.id.cbFries);
-        cbIcedTea = findViewById(R.id.cbIcedTea);
-        btnShare = findViewById(R.id.btnShare);
+        cbEspresso = findViewById(R.id.cbEspresso);
+        cbCappucinno = findViewById(R.id.cbCappucinno);
+        cbIcedCafeLatte = findViewById(R.id.cbIcedCafeLatte);
+        cbIcedCarMach = findViewById(R.id.cbIcedCarMach);
+        cbMatchaLatte = findViewById(R.id.cbMatchaLatte);
+        cbHojicha = findViewById(R.id.cbHojicha);
+        cbIcedMatchaLatte = findViewById(R.id.cbIcedMatchaLatte);
+        cbIcedHojichaLatte = findViewById(R.id.cbIcedHojichaLatte);
+        btnClear = findViewById(R.id.btnClear);
+        btnView = findViewById(R.id.btnView);
 
         String receivedUsername = getIntent().getStringExtra("username");
         final String username = (receivedUsername == null || receivedUsername.trim().isEmpty())
@@ -54,51 +46,45 @@ public class DashboardActivity extends AppCompatActivity {
 
         txtWelcome.setText("Welcome, " + username + "!");
 
-        CompoundButton.OnCheckedChangeListener totalListener = (buttonView, isChecked) -> updateTotal();
-        cbBurger.setOnCheckedChangeListener(totalListener);
-        cbFries.setOnCheckedChangeListener(totalListener);
-        cbIcedTea.setOnCheckedChangeListener(totalListener);
+        btnClear.setOnClickListener(v -> clearSelections());
 
-        btnShare.setOnClickListener(v -> {
-            List<String> selectedItems = new ArrayList<>();
-            double total = 0.0;
-
-            if (cbBurger.isChecked()) {
-                selectedItems.add("Burger (₱65.00)");
-                total += PRICE_BURGER;
-            }
-            if (cbFries.isChecked()) {
-                selectedItems.add("Fries (₱45.00)");
-                total += PRICE_FRIES;
-            }
-            if (cbIcedTea.isChecked()) {
-                selectedItems.add("Iced Tea (₱35.00)");
-                total += PRICE_ICED_TEA;
-            }
+        btnView.setOnClickListener(v -> {
+            ArrayList<String> selectedItems = getSelectedItems();
 
             if (selectedItems.isEmpty()) {
-                Toast.makeText(DashboardActivity.this, "Please select at least one food item!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(DashboardActivity.this, "Please select at least one item!", Toast.LENGTH_SHORT).show();
                 return;
             }
-
-            String orderMessage = "NU Ordering System - Order Summary\n"
-                    + "Customer: " + username + "\n"
-                    + "Order: " + TextUtils.join(", ", selectedItems) + "\n"
-                    + String.format(Locale.getDefault(), "Total Price: ₱%.2f", total);
-
-            Intent share = new Intent(Intent.ACTION_SEND);
-            share.setType("text/plain");
-            share.putExtra(Intent.EXTRA_TEXT, orderMessage);
-            startActivity(Intent.createChooser(share, "Share Order"));
+            Intent intent = new Intent(DashboardActivity.this, ShareOrder.class);
+            intent.putExtra("username", username);
+            intent.putStringArrayListExtra("selectedItems", selectedItems);
+            startActivity(intent);
         });
     }
 
-    private void updateTotal() {
-        double total = 0.0;
-        if (cbBurger.isChecked()) total += PRICE_BURGER;
-        if (cbFries.isChecked()) total += PRICE_FRIES;
-        if (cbIcedTea.isChecked()) total += PRICE_ICED_TEA;
+    private ArrayList<String> getSelectedItems() {
+        ArrayList<String> selectedItems = new ArrayList<>();
 
-        txtTotal.setText(String.format(Locale.getDefault(), "Total: ₱%.2f", total));
+        if (cbEspresso.isChecked()) selectedItems.add("Espresso - ₱80");
+        if (cbCappucinno.isChecked()) selectedItems.add("Cappucinno - ₱120");
+        if (cbIcedCafeLatte.isChecked()) selectedItems.add("Iced Cafe Latte - ₱135");
+        if (cbIcedCarMach.isChecked()) selectedItems.add("Iced Caramel Macchiato - ₱135");
+        if (cbMatchaLatte.isChecked()) selectedItems.add("Matcha Latte - ₱170");
+        if (cbHojicha.isChecked()) selectedItems.add("Hojicha - ₱165");
+        if (cbIcedMatchaLatte.isChecked()) selectedItems.add("Iced Matcha Latte - ₱190");
+        if (cbIcedHojichaLatte.isChecked()) selectedItems.add("Iced Hojicha Latte - ₱185");
+
+        return selectedItems;
+    }
+
+    private void clearSelections() {
+        cbEspresso.setChecked(false);
+        cbCappucinno.setChecked(false);
+        cbIcedCafeLatte.setChecked(false);
+        cbIcedCarMach.setChecked(false);
+        cbMatchaLatte.setChecked(false);
+        cbHojicha.setChecked(false);
+        cbIcedMatchaLatte.setChecked(false);
+        cbIcedHojichaLatte.setChecked(false);
     }
 }

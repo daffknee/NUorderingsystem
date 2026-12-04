@@ -32,6 +32,7 @@
             android:layout_height="wrap_content"
             android:fontFamily="@font/archivo_black"
             android:text="Welcome, Guest!"
+            android:layout_marginTop="60dp"
             android:textColor="#323e8f"
             android:textSize="26sp" />
 
@@ -47,52 +48,95 @@
             android:textStyle="bold" />
 
         <CheckBox
-            android:id="@+id/cbBurger"
+            android:id="@+id/cbEspresso"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingTop="8dp"
             android:paddingBottom="8dp"
-            android:text="Burger • ₱65"
+            android:text="Espresso - ₱80"
             android:textColor="#222222"
             android:textSize="18sp" />
 
         <CheckBox
-            android:id="@+id/cbFries"
+            android:id="@+id/cbCappucinno"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingTop="8dp"
             android:paddingBottom="8dp"
-            android:text="Fries • ₱45"
+            android:text="Cappucinno - ₱120"
             android:textColor="#222222"
             android:textSize="18sp" />
 
         <CheckBox
-            android:id="@+id/cbIcedTea"
+            android:id="@+id/cbIcedCafeLatte"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingTop="8dp"
             android:paddingBottom="8dp"
-            android:text="Iced Tea • ₱35"
+            android:text="Iced Cafe Latte - ₱135"
             android:textColor="#222222"
             android:textSize="18sp" />
-
-        <TextView
-            android:id="@+id/txtTotal"
+        <CheckBox
+            android:id="@+id/cbIcedCarMach"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="Total: ₱0.00"
-            android:textColor="#323e8f"
-            android:textSize="20sp"
-            android:textStyle="bold" />
-
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="Iced Caramel Macchiato - ₱135"
+            android:textColor="#222222"
+            android:textSize="18sp" />
+        <CheckBox
+            android:id="@+id/cbMatchaLatte"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="Matcha Latte - ₱170"
+            android:textColor="#222222"
+            android:textSize="18sp" />
+        <CheckBox
+            android:id="@+id/cbHojicha"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="Hojicha - ₱165"
+            android:textColor="#222222"
+            android:textSize="18sp" />
+        <CheckBox
+            android:id="@+id/cbIcedMatchaLatte"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="Iced Matcha Latte - ₱190"
+            android:textColor="#222222"
+            android:textSize="18sp" />
+        <CheckBox
+            android:id="@+id/cbIcedHojichaLatte"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp"
+            android:text="Iced Hojicha Latte - ₱185"
+            android:textColor="#222222"
+            android:textSize="18sp" />
         <Button
-            android:id="@+id/btnShare"
+            android:id="@+id/btnClear"
             android:layout_width="match_parent"
             android:layout_height="65dp"
             android:layout_marginTop="24dp"
+            android:backgroundTint="#2903A9F4"
+            android:text="CLEAR ORDER"
+            android:textColor="#323e8f"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+        <Button
+            android:id="@+id/btnView"
+            android:layout_width="match_parent"
+            android:layout_height="65dp"
             android:backgroundTint="#FFD515"
-            android:text="SHARE ORDER"
+            android:text="VIEW ORDER"
             android:textColor="#323e8f"
             android:textSize="18sp"
             android:textStyle="bold" />
